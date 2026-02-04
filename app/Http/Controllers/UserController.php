@@ -38,7 +38,9 @@ class UserController extends Controller
 
         $verificationLink = url("/api/email/verify-pending/{$token}");
 
-        Mail::to($request->email)->send(new WelcomeMail($verificationLink));
+        Mail::to($request->email)->send(
+            new WelcomeMail($request->name, $verificationLink)
+        );
 
         return response()->json([
             'message' => 'User registered successfully. Please check your email to verify your account.'
@@ -96,7 +98,9 @@ class UserController extends Controller
         ]);
 
         $verificationLink = url("/api/email/verify-pending/{$token}");
-        Mail::to($pendingUser->email)->send(new WelcomeMail($verificationLink));
+        Mail::to($pendingUser->email)->send(
+            new WelcomeMail($pendingUser->name, $verificationLink)
+        );
 
         return response()->json(['message' => 'Verification email resent']);
     }

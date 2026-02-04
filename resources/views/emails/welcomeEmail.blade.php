@@ -5,7 +5,6 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Welcome Email</title>
     <style>
-        /* Reset some default styles */
         body, html {
             margin: 0;
             padding: 0;
